@@ -1,5 +1,8 @@
 # Introduction
 
+<img width="1200" height="720" alt="On off_switch2" src="https://github.com/user-attachments/assets/af406856-8adf-42aa-bb51-ddf6fec4dadc" />
+
+
 The idea of the project was to create a circuit board, where the user could control the speaker’s sound frequency by either using a potentiometer or virtual terminal in Proteus 8 software. The AVR Atmega328P microcontroller was implemented in the circuit board. The project was divided into three different phases. In the first two phases, the schematic design and PCB layout were created using Proteus 8 software. In the last phase the program, written in Microchip Studio, was implemented on the circuit board and a simulation was run in Proteus 8. The program was written in Embedded C. 
 
 
@@ -150,8 +153,6 @@ void convert_to_PWM(uint16_t freq)
 	OCR1A = (FOSC)/(16*freq)-1;
 }
 ```
-
-
 
 The user can also change the frequency by using virtual terminal. By pressing the “+” or “-“ keys on keyboard, the user can directly increase or decrease the frequency by 10Hz. The user can also type the frequency value directly into the virtual terminal. Frequencies set using either the potentiometer or the virtual terminal are limited to the 50–1000 Hz range.
 
