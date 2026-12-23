@@ -1,16 +1,16 @@
 # Introduction
 
-<img width="1200" height="720" alt="On off_switch2" src="https://github.com/user-attachments/assets/af406856-8adf-42aa-bb51-ddf6fec4dadc" />
-
-
 The idea of the project was to create a circuit board, where the user could control the speaker’s sound frequency by either using a potentiometer or virtual terminal in Proteus 8 software. The AVR Atmega328P microcontroller was implemented in the circuit board. The project was divided into three different phases. In the first two phases, the schematic design and PCB layout were created using Proteus 8 software. In the last phase the program, written in Microchip Studio, was implemented on the circuit board and a simulation was run in Proteus 8. The program was written in Embedded C. 
 
 
 ## Schematic design
 
 The circuit was divided into smaller functional units. The circuit has a main switch and a reset button. The main switch is a toggle switch that can change the entire circuit between active and sleep states. The reset button is a tactile button. By pressing the button, the microcontroller is reset and the program starts the executing again. 
+
 The circuit has a potentiometer and a red LED. By turning the potentiometer knob, the user can set the sound frequency that the speaker produces.  The red LED turns whenever the speaker is producing sound. The LED has a breathing effect. This means that its brightness changes constantly.
+
 The circuit board's 10 V supply voltage is converted into a stable 5 V DC operating voltage. The circuit also includes an ISP connector for programming the microcontroller and 1x4 connector for serial communication. Neither connector was used during the simulation phase.
+
 The microcontroller uses a 16 MHz oscillator as an external clock. Bypass capacitors were implemented on the circuit board to stabilise the microcontroller's operating voltage and filter out interference.
 
 ### Scheme
@@ -20,7 +20,9 @@ The microcontroller uses a 16 MHz oscillator as an external clock. Bypass capaci
 ## PCB layout design
 
 In the PCB layout, all controls that user can interact with were placed on the top of the board. The reset button (T2) and the main switch (T1) are in the top-right corner while the potentiometer (RV1) and the red LED (D1) are in the top-left corner. In the top-middle part of the board, there is 1x4 (J1) connector. 
+
 The bypass capacitors (C4-C8) and the 16 MHz crystal (U3) were placed as close as possible to the microcontroller chip (U1). Bypass capacitors stabilise the supply voltage and reduce interference, while placing the crystal close to the microcontroller keeps the clock signal traces short and reduces susceptibility to interference. 
+
 In the bottom-left corner of the circuit, there is a power supply that converts the circuit’s 10 V supply voltage into a steady 5 V operating voltage, while the ISP connector for programming the microcontroller is in the bottom-right corner. A speaker is positioned in the centre of the bottom edge to produce sound.
 ### PCB layout
 <img width="806" height="903" alt="PCB_layout" src="https://github.com/user-attachments/assets/1356fe32-801e-4f2c-be72-b19a947285de" />
@@ -153,6 +155,9 @@ void convert_to_PWM(uint16_t freq)
 	OCR1A = (FOSC)/(16*freq)-1;
 }
 ```
+<img width="1200" height="675" alt="Potentiometer" src="https://github.com/user-attachments/assets/9d7450fa-7cbd-4f2e-a736-ab7c0f7b1869" />  
+
+---
 
 The user can also change the frequency by using virtual terminal. By pressing the “+” or “-“ keys on keyboard, the user can directly increase or decrease the frequency by 10Hz. The user can also type the frequency value directly into the virtual terminal. Frequencies set using either the potentiometer or the virtual terminal are limited to the 50–1000 Hz range.
 
@@ -212,6 +217,11 @@ void change_the_freq(uint16_t *frequency)
 	if (*frequency > 1000) *frequency = 1000;
 }
 ```
+<img width="1200" height="675" alt="VT_key" src="https://github.com/user-attachments/assets/a9d081c6-2eed-4192-9171-729b025a7f84" />
+
+<img width="1200" height="675" alt="VT_value" src="https://github.com/user-attachments/assets/b45cf27d-74ce-48cb-b00f-8438ff5bc862" />
+
+---
 
 When the main switch is turned off, the microcontroller goes into power-down mode (sleep mode). When the microcontroller is in sleeping mode, the speaker and LED turn off, and the virtual terminal doesn’t update any frequency information. When the  speaker is turned on, the LED brightness changes constantly, which gives a “breathing effect”. The brightness of the LED and the output of data to the virtual terminal are controlled by an interrupt handler, which executes after every Timer0 overflow. The interval between overflows is approximately 1.024 ms. One "breathing" cycle of the LED lasts approximately 4.2 seconds, and data is output to the terminal every 2 seconds. The reset button resets the entire system.
 
@@ -251,10 +261,16 @@ When the main switch is turned off, the microcontroller goes into power-down mod
 		}
 ```
 
+<img width="1200" height="675" alt="On off_switch2" src="https://github.com/user-attachments/assets/c478e945-613d-4ab9-9e91-c2828f4f03df" />
+
+
 ## Project implementation and outcome
 
 The project implementation and simulation were successful. The result was a functional system in which the user could adjust the speaker's sound frequency using a potentiometer or a virtual terminal. No bugs or warnings appeared during the final simulation.
+
 Designing the schematics and the PCB layout was quite easy, because there were lot of good design instruction on the internet and course materials. Some components could also be placed in different positions on the circuit board, which made the design process easier.
+
 I found programming the microcontroller was quite challenging, as it requires precise use of registers and an understanding of low-level programming logic, especially when working with the UART communication, PWM and interrupt handlers. These functions can sometimes interrupt the execution of the main program for too long, unnecessarily consuming processor resources. For example, in UART communication, converting frequency values into ASCII characters proved challenging. Furthermore, the receiving process would wait for user input, which stopped the other program functions. This was resolved by processing incoming characters within the main loop and storing partial numerical input in variables.
+
 However, the programming has also included some easier parts, such as initializing various pins and registers, AD and frequency conversion, putting the system into sleep mode, and writing the main program.
 
